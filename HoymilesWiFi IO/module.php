@@ -144,6 +144,11 @@ class HoymilesWiFiIO extends IPSModuleStrict
     public function Migrate(string $JSONData): string
     {
         $Data = json_decode($JSONData);
+        // Laut Doku sollte Migrate nicht beim erstellen aufgerufen werden, aber das passiert doch.
+        // Dann ist configuration leer und wir migrieren nicht, sondern geben einfach die leere Konfiguration zurück.
+        if (empty((array) $Data->configuration)) {
+            return '';
+        }
         if (!property_exists($Data->configuration, \HoymilesWiFi\IO\Property::WatchdogType)) {
             $Data->configuration->WatchdogType = \HoymilesWiFi\IO\WatchdogType::NONE;
             if (($Data->configuration->StartVariableId > 1) && ($Data->configuration->StopVariableId > 1)) {
